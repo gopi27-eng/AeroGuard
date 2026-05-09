@@ -39,3 +39,11 @@ pipeline {
         }
     }
 }
+        stage('Deploy to Kubernetes') {
+            steps {
+                script {
+                    // This command tells your cluster to execute the data generation job
+                    sh "kubectl apply -f k8s/job.yaml"
+                }
+            }
+        }
