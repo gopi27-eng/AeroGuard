@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aeroguard-flight-job
+spec:
+  template:
+    metadata:
+      labels:
+        app: aeroguard
+    spec:
+      containers:
+      - name: aeroguard-worker
+        image: aeroguard-app:latest
+        imagePullPolicy: Never # Critical: Tells K8s to use the local image Jenkins just built
+      restartPolicy: OnFailure
